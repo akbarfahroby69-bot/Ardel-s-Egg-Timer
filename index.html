@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Egg Timer Spesial untuk Ardel 💕</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Fredoka untuk gaya kartun bulat yang menggemaskan -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Pengaturan Dasar & Tema Kartun Kawaii */
+    :root {
+      --bg-cream: #FFFDF7;
+      --yolk-gold: #FFC93C;
+      --yolk-orange: #FF8C42;
+      --pink-pastel: #FFB5A7;
+      --pink-soft: #FCD5CE;
+      --outline-brown: #4A3525;
+      --pot-teal: #7BDFF2;
+      --pot-dark: #56CFE1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background-color: #F6E8EA;
+      background-image: radial-gradient(#FFB5A7 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      color: var(--outline-brown);
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* Frame khusus HP (Mobile-First) */
+    .phone-container {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      background-color: var(--bg-cream);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(74, 53, 37, 0.15);
+    }
+
+    @media (min-width: 450px) {
+      .phone-container {
+        min-height: 820px;
+        height: 820px;
+        border-radius: 40px;
+        border: 6px solid var(--outline-brown);
+      }
+    }
+
+    /* Efek Tombol Kartun 3D (Neobrutalism Lembut) */
+    .cartoon-btn {
+      border: 3px solid var(--outline-brown);
+      box-shadow: 0 5px 0 var(--outline-brown);
+      transition: all 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .cartoon-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--outline-brown);
+    }
+
+    .cartoon-card {
+      border: 3px solid var(--outline-brown);
+      box-shadow: 0 4px 0 var(--outline-brown);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cartoon-card.selected {
+      background-color: #FFF3D1;
+      transform: translateY(-3px);
+      box-shadow: 0 7px 0 var(--outline-brown);
+      border-color: var(--outline-brown);
+    }
+
+    /* Animasi Maskot Telor Intro */
+    @keyframes eggWobble {
+      0%, 100% { transform: rotate(-6deg) translateY(0); }
+      25% { transform: rotate(6deg) translateY(-8px); }
+      50% { transform: rotate(-4deg) translateY(0); }
+      75% { transform: rotate(5deg) translateY(-5px); }
+    }
+    .animate-egg-wobble {
+      animation: eggWobble 2.4s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    /* Animasi Teks Intro Memantul */
+    @keyframes popInText {
+      0% { opacity: 0; transform: translateY(18px) scale(0.85); }
+      70% { opacity: 1; transform: translateY(-4px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .text-pop-1 {
+      opacity: 0;
+      animation: popInText 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
+    }
+    .text-pop-2 {
+      opacity: 0;
+      animation: popInText 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.1s forwards;
+    }
+    .btn-pop-3 {
+      opacity: 0;
+      animation: popInText 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.8s forwards;
+    }
+
+    /* Animasi Kursor Ketik & Hati Melayang */
+    @keyframes floatHeart {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-60px) scale(1.2); opacity: 0; }
+    }
+    .floating-heart {
+      position: absolute;
+      animation: floatHeart 2.5s ease-out infinite;
+      pointer-events: none;
+    }
+
+    /* Animasi Panci Merebus */
+    @keyframes potBoilShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-1.5px) rotate(-0.8deg); }
+      75% { transform: translateX(1.5px) rotate(0.8deg); }
+    }
+    .boiling-active .pot-body {
+      animation: potBoilShake 0.25s infinite;
+      transform-origin: center bottom;
+    }
+
+    @keyframes eggBobInPot {
+      0%, 100% { transform: translateY(0px) rotate(-8deg); }
+      50% { transform: translateY(-10px) rotate(8deg); }
+    }
+    .boiling-active .egg-in-pot {
+      animation: eggBobInPot 1.1s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes bubbleRise {
+      0% { transform: translateY(0) scale(0.4); opacity: 0; }
+      40% { opacity: 0.9; }
+      100% { transform: translateY(-35px) scale(1.1); opacity: 0; }
+    }
+    .boiling-active .bubble-1 { animation: bubbleRise 1.1s infinite ease-in; }
+    .boiling-active .bubble-2 { animation: bubbleRise 1.4s infinite ease-in 0.3s; }
+    .boiling-active .bubble-3 { animation: bubbleRise 0.9s infinite ease-in 0.6s; }
+    .boiling-active .bubble-4 { animation: bubbleRise 1.3s infinite ease-in 0.8s; }
+
+    @keyframes steamFloat {
+      0% { transform: translateY(5px) scale(0.8); opacity: 0; }
+      50% { opacity: 0.7; }
+      100% { transform: translateY(-28px) scale(1.2); opacity: 0; }
+    }
+    .boiling-active .steam-1 { animation: steamFloat 2s infinite ease-out; }
+    .boiling-active .steam-2 { animation: steamFloat 2.3s infinite ease-out 0.7s; }
+    .boiling-active .steam-3 { animation: steamFloat 1.9s infinite ease-out 1.3s; }
+
+    @keyframes fireFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1); }
+      50% { transform: scaleY(1.18) scaleX(0.92); }
+    }
+    .boiling-active .stove-flame {
+      animation: fireFlicker 0.3s infinite alternate;
+      transform-origin: center bottom;
+    }
+
+    /* Confetti / Hati Jatuh saat Selesai */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(500px) rotate(360deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      animation: confettiFall 2.8s linear forwards;
+      pointer-events: none;
+    }
+
+    /* Custom Scrollbar untuk layar kecil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Container Utama Tampilan HP -->
+  <main class="phone-container" id="appContainer">
+
+    <!-- ========================================== -->
+    <!-- 1. LAYAR INTRO / SPLASH SCREEN UNTUK ARDEL -->
+    <!-- ========================================== -->
+    <section id="introScreen" class="flex-1 flex flex-col items-center justify-between p-6 text-center relative z-20 bg-[#FFFDF7] transition-opacity duration-500">
+      
+      <!-- Dekorasi Awan & Hati Latar -->
+      <div class="w-full flex justify-between items-center pt-2 opacity-80">
+        <span class="text-2xl animate-bounce" style="animation-duration: 3s;">☁️</span>
+        <span class="px-3 py-1 rounded-full bg-[#FCD5CE] border-2 border-[#4A3525] text-xs font-bold tracking-wide">
+          SPECIAL FOR ARDEL 💕
+        </span>
+        <span class="text-2xl animate-bounce" style="animation-duration: 2.5s;">☁️</span>
+      </div>
+
+      <!-- Maskot Kartun Telor Lucu + Animasi Teks -->
+      <div class="flex flex-col items-center my-auto relative w-full">
+        <!-- Hati-hati kecil melayang -->
+        <span class="floating-heart text-xl" style="left: 22%; top: 10%; animation-delay: 0.2s;">💖</span>
+        <span class="floating-heart text-lg" style="right: 22%; top: 5%; animation-delay: 1.1s;">✨</span>
+        <span class="floating-heart text-xl" style="right: 28%; top: 25%; animation-delay: 1.8s;">💕</span>
+
+        <!-- SVG Karakter Telor Kawaii -->
+        <div class="w-44 h-44 mb-5 animate-egg-wobble">
+          <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md">
+            <!-- Bayangan bawah -->
+            <ellipse cx="100" cy="182" rx="48" ry="10" fill="#EAD8C0" />
+            
+            <!-- Tangan Kiri Melambai -->
+            <path d="M 48 112 Q 22 92 32 76" fill="none" stroke="#4A3525" stroke-width="7" stroke-linecap="round" />
+            <!-- Tangan Kanan -->
+            <path d="M 152 112 Q 175 125 165 140" fill="none" stroke="#4A3525" stroke-width="7" stroke-linecap="round" />
+            
+            <!-- Kaki Imut -->
+            <path d="M 82 168 L 82 180 M 74 180 L 86 180" fill="none" stroke="#4A3525" stroke-width="7" stroke-linecap="round" />
+            <path d="M 118 168 L 118 180 M 114 180 L 126 180" fill="none" stroke="#4A3525" stroke-width="7" stroke-linecap="round" />
+
+            <!-- Badan Telor -->
+            <path d="M 100 24 C 145 24, 162 85, 162 124 C 162 158, 136 172, 100 172 C 64 172, 38 158, 38 124 C 38 85, 55 24, 100 24 Z" 
+                  fill="#FFF8E7" stroke="#4A3525" stroke-width="7" />
+            
+            <!-- Highlight Putih Mengkilap -->
+            <path d="M 65 55 Q 55 75 56 95" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" />
+
+            <!-- Pita Pink Imut di Kepala -->
+            <g transform="translate(125, 36) rotate(22)">
+              <path d="M 0 0 L -16 -10 L -16 10 Z" fill="#FFB5A7" stroke="#4A3525" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M 0 0 L 16 -10 L 16 10 Z" fill="#FFB5A7" stroke="#4A3525" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="0" cy="0" r="5" fill="#FF8C42" stroke="#4A3525" stroke-width="3.5"/>
+            </g>
+
+            <!-- Wajah Kawaii -->
+            <!-- Mata Kiri -->
+            <circle cx="78" cy="108" r="7.5" fill="#4A3525" />
+            <circle cx="75.5" cy="105.5" r="2.5" fill="#FFFFFF" />
+            <!-- Mata Kanan -->
+            <circle cx="122" cy="108" r="7.5" fill="#4A3525" />
+            <circle cx="119.5" cy="105.5" r="2.5" fill="#FFFFFF" />
+            
+            <!-- Pipi Merona -->
+            <ellipse cx="64" cy="120" rx="9" ry="5.5" fill="#FFB5A7" opacity="0.85" />
+            <ellipse cx="136" cy="120" rx="9" ry="5.5" fill="#FFB5A7" opacity="0.85" />
+
+            <!-- Mulut Tersenyum Manis -->
+            <path d="M 91 118 Q 100 128 109 118" fill="none" stroke="#4A3525" stroke-width="5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <!-- Teks Animasi Sambutan -->
+        <div class="space-y-3 px-2">
+          <div class="text-pop-1 inline-block bg-[#FCD5CE] border-[3px] border-[#4A3525] rounded-2xl px-5 py-2.5 shadow-[0_4px_0_#4A3525]">
+            <h1 id="greetingLine1" class="text-2xl font-bold text-[#4A3525] tracking-tight">
+              Halo sayangku Ardel 💕
+            </h1>
+          </div>
+
+          <div class="text-pop-2">
+            <p id="greetingLine2" class="text-xl font-semibold text-[#6D4C3D] mt-2">
+              Mau rebus telor ya? 🥚✨
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Mulai -->
+      <div class="w-full pb-4 btn-pop-3">
+        <button id="startAppBtn" class="cartoon-btn w-full py-4 rounded-2xl bg-[#FFC93C] hover:bg-[#FFD460] text-[#4A3525] font-bold text-xl flex items-center justify-center gap-2">
+          <span>Mulai Rebus Telor</span>
+          <span class="text-2xl">🍳</span>
+        </button>
+        <p class="text-xs text-[#8C6D5E] mt-3 font-medium">
+          Dibuat khusus biar telor Ardel anti gagal 💖
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- 2. LAYAR UTAMA APLIKASI TIMER TELOR         -->
+    <!-- ========================================== -->
+    <section id="mainScreen" class="hidden flex-1 flex flex-col justify-between p-5 overflow-y-auto no-scrollbar">
+      
+      <!-- Header Atas -->
+      <header class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🐣</span>
+          <div>
+            <h2 class="text-lg font-bold leading-tight text-[#4A3525]">Dapur Telor Ardel</h2>
+            <p class="text-xs text-[#8C6D5E] font-medium">Pilih tingkat kematangan favoritmu~</p>
+          </div>
+        </div>
+        
+        <!-- Tombol Tes Suara Alarm -->
+        <button id="testSoundBtn" title="Cek Suara Alarm" class="cartoon-btn px-3 py-1.5 rounded-xl bg-[#FCD5CE] text-xs font-bold flex items-center gap-1">
+          <span>🔔</span>
+          <span>Tes Suara</span>
+        </button>
+      </header>
+
+      <!-- Visual Panci & Timer Utama -->
+      <div id="potCard" class="bg-[#E8F8FC] border-[3px] border-[#4A3525] rounded-3xl p-4 shadow-[0_5px_0_#4A3525] flex flex-col items-center relative mb-4 transition-colors duration-300">
+        
+        <!-- Badge Status -->
+        <div id="statusBadge" class="px-3 py-1 rounded-full bg-white border-2 border-[#4A3525] text-xs font-bold text-[#4A3525] mb-1">
+          Siap Direbus ✨
+        </div>
+
+        <!-- Ilustrasi Panci Kartun Animasi -->
+        <div id="potVisual" class="w-48 h-40 relative flex items-center justify-center">
+          <svg viewBox="0 0 220 180" class="w-full h-full overflow-visible">
+            <!-- Uap Air (Steam) -->
+            <path class="steam-1 opacity-0" d="M 75 45 Q 68 32 76 20" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+            <path class="steam-2 opacity-0" d="M 110 40 Q 118 26 110 14" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+            <path class="steam-3 opacity-0" d="M 145 45 Q 138 32 146 20" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+
+            <!-- Api Kompor di Bawah Panci -->
+            <g class="stove-flame">
+              <path d="M 75 156 Q 82 140 88 156 Z" fill="#FF6B6B" stroke="#4A3525" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M 98 156 Q 110 134 122 156 Z" fill="#FF9F1C" stroke="#4A3525" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M 132 156 Q 138 140 145 156 Z" fill="#FF6B6B" stroke="#4A3525" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+
+            <!-- Tatakan Kompor -->
+            <rect x="55" y="156" width="110" height="8" rx="4" fill="#4A3525" />
+
+            <!-- Grup Panci yang Bergetar saat Mendidih -->
+            <g class="pot-body">
+              <!-- Gagang Panci Kiri & Kanan -->
+              <rect x="26" y="78" width="24" height="12" rx="6" fill="#FFB5A7" stroke="#4A3525" stroke-width="4.5" />
+              <rect x="170" y="78" width="24" height="12" rx="6" fill="#FFB5A7" stroke="#4A3525" stroke-width="4.5" />
+
+              <!-- Bagian Dalam Air Panci -->
+              <path d="M 48 68 L 172 68 L 166 132 C 166 142, 156 148, 144 148 L 76 148 C 64 148, 54 142, 54 132 Z" fill="#A0E7E5" />
+
+              <!-- Telor Berenang di Dalam Panci -->
+              <g class="egg-in-pot">
+                <path d="M 110 44 C 132 44, 140 72, 140 90 C 140 106, 128 114, 110 114 C 92 114, 80 106, 80 90 C 80 72, 88 44, 110 44 Z" 
+                      fill="#FFF8E7" stroke="#4A3525" stroke-width="4.5" />
+                <!-- Wajah Telor di Panci -->
+                <circle cx="101" cy="82" r="3.5" fill="#4A3525" />
+                <circle cx="119" cy="82" r="3.5" fill="#4A3525" />
+                <ellipse cx="95" cy="88" rx="4.5" ry="2.5" fill="#FFB5A7" />
+                <ellipse cx="125" cy="88" rx="4.5" ry="2.5" fill="#FFB5A7" />
+                <path id="potEggMouth" d="M 106 88 Q 110 93 114 88" fill="none" stroke="#4A3525" stroke-width="3" stroke-linecap="round" />
+              </g>
+
+              <!-- Gelombang Air Depan (Menutupi Bagian Bawah Telor) -->
+              <path d="M 48 82 Q 78 75 110 82 T 172 82 L 166 132 C 166 142, 156 148, 144 148 L 76 148 C 64 148, 54 142, 54 132 Z" 
+                    fill="#7BDFF2" opacity="0.88" />
+
+              <!-- Gelembung Air Mendidih -->
+              <circle class="bubble-1 opacity-0" cx="72" cy="115" r="5" fill="#FFFFFF" stroke="#4A3525" stroke-width="2" />
+              <circle class="bubble-2 opacity-0" cx="145" cy="110" r="6" fill="#FFFFFF" stroke="#4A3525" stroke-width="2" />
+              <circle class="bubble-3 opacity-0" cx="95" cy="125" r="4" fill="#FFFFFF" stroke="#4A3525" stroke-width="2" />
+              <circle class="bubble-4 opacity-0" cx="128" cy="122" r="5" fill="#FFFFFF" stroke="#4A3525" stroke-width="2" />
+
+              <!-- Outline Badan Panci -->
+              <path d="M 46 66 L 174 66 L 166 132 C 166 142, 156 148, 144 148 L 76 148 C 64 148, 54 142, 54 132 Z" 
+                    fill="none" stroke="#4A3525" stroke-width="5.5" stroke-linejoin="round" />
+              <!-- Bibir Panci -->
+              <rect x="42" y="61" width="136" height="9" rx="4.5" fill="#FFB5A7" stroke="#4A3525" stroke-width="4.5" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Tampilan Waktu Mundur Besar -->
+        <div class="text-center my-1">
+          <div id="timerDisplay" class="text-5xl font-bold tracking-wider text-[#4A3525] tabular-nums">
+            06:00
+          </div>
+          <!-- Progress Bar Kartun -->
+          <div class="w-56 h-3.5 bg-white border-2 border-[#4A3525] rounded-full overflow-hidden mt-2 mx-auto p-0.5">
+            <div id="progressBar" class="h-full bg-[#FFC93C] rounded-full transition-all duration-500" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <!-- Pesan Manis Penyemangat untuk Ardel -->
+        <p id="sweetNote" class="text-xs font-semibold text-center text-[#5C4033] mt-2 px-2 min-h-[32px] flex items-center justify-center">
+          "Pilih tingkat kematangan telornya dulu ya sayangku Ardel 💕"
+        </p>
+      </div>
+
+      <!-- Pilihan Tingkat Kematangan Telor (Grid 2x2) -->
+      <div class="mb-3">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#6D4C3D]">Tingkat Kematangan:</span>
+          
+          <!-- Toggle Telor dari Kulkas (+1 Menit) -->
+          <label class="flex items-center gap-1.5 cursor-pointer bg-white border-2 border-[#4A3525] px-2.5 py-1 rounded-xl text-xs font-bold shadow-[0_2px_0_#4A3525]">
+            <input type="checkbox" id="fridgeToggle" class="accent-[#FF8C42] w-3.5 h-3.5 rounded" />
+            <span>❄️ Dari Kulkas (+1m)</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5" id="donenessGrid">
+          
+          <!-- Opsi 1: Setengah Matang (6 Menit) -->
+          <button type="button" data-level="soft" class="doneness-option cartoon-card selected bg-white rounded-2xl p-2.5 flex items-center gap-2.5 text-left">
+            <!-- SVG Telor Setengah Matang (Kuning Cair Oranye) -->
+            <svg viewBox="0 0 80 96" class="w-12 h-14 shrink-0">
+              <path d="M 40 6 C 62 6, 72 38, 72 58 C 72 78, 58 90, 40 90 C 22 90, 8 78, 8 58 C 8 38, 18 6, 40 6 Z" fill="#FFFFFF" stroke="#4A3525" stroke-width="5"/>
+              <!-- Kuning Telor Cair Lumer -->
+              <path d="M 40 42 C 53 42, 60 52, 58 63 C 56 72, 49 76, 40 76 C 31 76, 24 71, 23 62 C 22 51, 28 42, 40 42 Z" fill="#FF7B00" stroke="#4A3525" stroke-width="3.5"/>
+              <!-- Tetesan Lumer -->
+              <path d="M 34 74 Q 34 83 37 83 Q 40 83 40 75" fill="#FF7B00" stroke="#4A3525" stroke-width="2.5"/>
+              <!-- Mata Ngantuk Imut -->
+              <path d="M 31 58 Q 34 61 37 58" fill="none" stroke="#4A3525" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M 43 58 Q 46 61 49 58" fill="none" stroke="#4A3525" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="40" cy="64" r="2" fill="#4A3525"/>
+            </svg>
+            <div>
+              <div class="font-bold text-sm leading-tight text-[#4A3525]">Setengah Matang</div>
+              <div class="text-[11px] font-semibold text-[#FF7B00]">Kuning Cair Lumer</div>
+              <div class="inline-block mt-1 px-2 py-0.5 bg-[#FFF3D1] border border-[#4A3525] rounded-md text-[10px] font-bold">
+                ⏱️ <span class="time-label" data-base="360">6 Menit</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Opsi 2: Lumer / Jammy (7.5 Menit) -->
+          <button type="button" data-level="jammy" class="doneness-option cartoon-card bg-white rounded-2xl p-2.5 flex items-center gap-2.5 text-left">
+            <!-- SVG Telor Jammy / Ramen (Kuning Oranye Keemasan) -->
+            <svg viewBox="0 0 80 96" class="w-12 h-14 shrink-0">
+              <path d="M 40 6 C 62 6, 72 38, 72 58 C 72 78, 58 90, 40 90 C 22 90, 8 78, 8 58 C 8 38, 18 6, 40 6 Z" fill="#FFFFFF" stroke="#4A3525" stroke-width="5"/>
+              <!-- Kuning Telor Jammy -->
+              <circle cx="40" cy="59" r="17" fill="#FFA200" stroke="#4A3525" stroke-width="3.5"/>
+              <circle cx="40" cy="59" r="10" fill="#FF8800" opacity="0.6"/>
+              <!-- Mata Berbinar -->
+              <circle cx="34" cy="57" r="2.5" fill="#4A3525"/>
+              <circle cx="46" cy="57" r="2.5" fill="#4A3525"/>
+              <path d="M 36 63 Q 40 67 44 63" fill="none" stroke="#4A3525" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <div class="font-bold text-sm leading-tight text-[#4A3525]">Lumer Jammy</div>
+              <div class="text-[11px] font-semibold text-[#E88D00]">Ala Telor Ramen</div>
+              <div class="inline-block mt-1 px-2 py-0.5 bg-[#FFF3D1] border border-[#4A3525] rounded-md text-[10px] font-bold">
+                ⏱️ <span class="time-label" data-base="450">7.5 Menit</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Opsi 3: Matang Lembut (9 Menit) -->
+          <button type="button" data-level="medium" class="doneness-option cartoon-card bg-white rounded-2xl p-2.5 flex items-center gap-2.5 text-left">
+            <!-- SVG Telor Matang Lembut (Kuning Cerah Creamy) -->
+            <svg viewBox="0 0 80 96" class="w-12 h-14 shrink-0">
+              <path d="M 40 6 C 62 6, 72 38, 72 58 C 72 78, 58 90, 40 90 C 22 90, 8 78, 8 58 C 8 38, 18 6, 40 6 Z" fill="#FFFFFF" stroke="#4A3525" stroke-width="5"/>
+              <!-- Kuning Telor Creamy -->
+              <circle cx="40" cy="59" r="17" fill="#FFC93C" stroke="#4A3525" stroke-width="3.5"/>
+              <!-- Wajah Ceria -->
+              <circle cx="34" cy="57" r="2.5" fill="#4A3525"/>
+              <circle cx="46" cy="57" r="2.5" fill="#4A3525"/>
+              <path d="M 35 63 Q 40 68 45 63 Z" fill="#4A3525"/>
+            </svg>
+            <div>
+              <div class="font-bold text-sm leading-tight text-[#4A3525]">Matang Lembut</div>
+              <div class="text-[11px] font-semibold text-[#D49A00]">Kuning Creamy</div>
+              <div class="inline-block mt-1 px-2 py-0.5 bg-[#FFF3D1] border border-[#4A3525] rounded-md text-[10px] font-bold">
+                ⏱️ <span class="time-label" data-base="540">9 Menit</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Opsi 4: Matang Sempurna (12 Menit) -->
+          <button type="button" data-level="hard" class="doneness-option cartoon-card bg-white rounded-2xl p-2.5 flex items-center gap-2.5 text-left">
+            <!-- SVG Telor Matang Sempurna (Kuning Pastel Padat) -->
+            <svg viewBox="0 0 80 96" class="w-12 h-14 shrink-0">
+              <path d="M 40 6 C 62 6, 72 38, 72 58 C 72 78, 58 90, 40 90 C 22 90, 8 78, 8 58 C 8 38, 18 6, 40 6 Z" fill="#FFFFFF" stroke="#4A3525" stroke-width="5"/>
+              <!-- Kuning Telor Padat -->
+              <circle cx="40" cy="59" r="17" fill="#FFE66D" stroke="#4A3525" stroke-width="3.5"/>
+              <!-- Wajah Bangga -->
+              <path d="M 31 58 L 36 55 L 31 54" fill="none" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M 49 58 L 44 55 L 49 54" fill="none" stroke="#4A3525" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M 36 64 Q 40 67 44 64" fill="none" stroke="#4A3525" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <div class="font-bold text-sm leading-tight text-[#4A3525]">Matang Padat</div>
+              <div class="text-[11px] font-semibold text-[#B59400]">Matang Sempurna</div>
+              <div class="inline-block mt-1 px-2 py-0.5 bg-[#FFF3D1] border border-[#4A3525] rounded-md text-[10px] font-bold">
+                ⏱️ <span class="time-label" data-base="720">12 Menit</span>
+              </div>
+            </div>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Tombol Kontrol Timer (Mulai / Jeda / Reset) -->
+      <div class="flex gap-3 mt-auto pt-1">
+        <button id="toggleTimerBtn" class="cartoon-btn flex-1 py-3.5 rounded-2xl bg-[#FFC93C] text-[#4A3525] font-bold text-lg flex items-center justify-center gap-2">
+          <span id="toggleIcon">🔥</span>
+          <span id="toggleText">Mulai Rebus!</span>
+        </button>
+
+        <button id="resetTimerBtn" title="Reset Waktu" class="cartoon-btn px-4 py-3.5 rounded-2xl bg-[#FFB5A7] text-[#4A3525] font-bold text-lg flex items-center justify-center">
+          🔄
+        </button>
+      </div>
+
+      <!-- Footer Kecil -->
+      <footer class="text-center text-[11px] text-[#8C6D5E] mt-3 font-medium">
+        Made with ❤️ specially for Ardel
+      </footer>
+    </section>
+
+
+    <!-- ========================================== -->
+    <!-- 3. MODAL NOTIFIKASI ALARM TELOR MATANG     -->
+    <!-- ========================================== -->
+    <div id="alarmModal" class="hidden fixed inset-0 z-50 bg-[#4A3525]/60 backdrop-blur-xs flex items-center justify-center p-5">
+      <div id="confettiContainer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+      <div class="bg-[#FFFDF7] border-4 border-[#4A3525] rounded-3xl p-6 max-w-[360px] w-full text-center shadow-[0_10px_0_#4A3525] relative z-10 animate-bounce" style="animation-iteration-count: 2; animation-duration: 0.6s;">
+        
+        <div class="inline-block px-3 py-1 rounded-full bg-[#FFC93C] border-2 border-[#4A3525] text-xs font-bold mb-3">
+          🔔 TING TONG! WAKTUNYA HABIS!
+        </div>
+
+        <!-- SVG Telor Matang Bahagia -->
+        <div class="w-28 h-28 mx-auto mb-3 animate-egg-wobble">
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <circle cx="60" cy="60" r="52" fill="#FCD5CE" />
+            <path d="M 60 16 C 85 16, 96 52, 96 74 C 96 96, 80 106, 60 106 C 40 106, 24 96, 24 74 C 24 52, 35 16, 60 16 Z" fill="#FFF8E7" stroke="#4A3525" stroke-width="5"/>
+            <!-- Mahkota Kecil -->
+            <path d="M 46 18 L 52 8 L 60 15 L 68 8 L 74 18 Z" fill="#FFC93C" stroke="#4A3525" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Mata Bahagia -->
+            <path d="M 44 64 Q 49 58 54 64" fill="none" stroke="#4A3525" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 66 64 Q 71 58 76 64" fill="none" stroke="#4A3525" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="41" cy="72" rx="6" ry="3.5" fill="#FFB5A7"/>
+            <ellipse cx="79" cy="72" rx="6" ry="3.5" fill="#FFB5A7"/>
+            <path d="M 53 73 Q 60 83 67 73 Z" fill="#FF6B6B" stroke="#4A3525" stroke-width="3"/>
+          </svg>
+        </div>
+
+        <h3 class="text-2xl font-bold text-[#4A3525] mb-2">
+          Yeay! Telornya Mateng Sayangku Ardel! 🥰
+        </h3>
+
+        <p id="alarmResultText" class="text-sm text-[#5C4033] font-medium leading-relaxed mb-5 bg-[#FFF3D1] p-3 rounded-2xl border-2 border-[#4A3525]">
+          Angkat telornya sekarang ya cantik, terus langsung rendam pakai air dingin/es biar gampang dikupas 💕
+        </p>
+
+        <button id="stopAlarmBtn" class="cartoon-btn w-full py-3.5 rounded-2xl bg-[#FF8C42] text-white font-bold text-lg tracking-wide">
+          Oke Sayang, Matikan Alarm 💖
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    /**
+     * ==========================================================
+     * LOGIKA APLIKASI PENGINGAT REBUS TELOR UNTUK ARDEL
+     * ==========================================================
+     */
+
+    // Data Tingkat Kematangan Telor
+    const EGG_PRESETS = {
+      soft: {
+        name: "Setengah Matang",
+        baseSeconds: 360, // 6 Menit
+        desc: "Kuning telor cair & lumer banget! Cocok dimakan hangat pakai kecap/lada~",
+        color: "#FF8C42"
+      },
+      jammy: {
+        name: "Lumer Jammy",
+        baseSeconds: 450, // 7.5 Menit
+        desc: "Putih telor lembut, kuningnya kental lumer ala telor ramen Jepang! 🍜",
+        color: "#FFA200"
+      },
+      medium: {
+        name: "Matang Lembut",
+        baseSeconds: 540, // 9 Menit
+        desc: "Kuning telor lembut creamy dan nggak seret di tenggorokan~",
+        color: "#FFC93C"
+      },
+      hard: {
+        name: "Matang Padat",
+        baseSeconds: 720, // 12 Menit
+        desc: "Matang sempurna sampai ke dalam! Pas buat bekal atau salad Ardel 🥗",
+        color: "#FFE66D"
+      }
+    };
+
+    // Pesan Manis Penyemangat untuk Ardel selama menunggu
+    const SWEET_NOTES_RUNNING = [
+      "Sabar ya cantik, airnya lagi kerja keras masak telor Ardel~ 🫧",
+      "Jangan ditinggal main HP kelamaan ya sayangku Ardel 💕",
+      "Siapin mangkok isi air dingin ya sayang, biar nanti gampang dikupas 🧊",
+      "Bentar lagi mateng nih! Semangat Ardel sayangku ✨",
+      "Telornya lagi berenang hangat demi Ardel 🥰"
+    ];
+
+    // State Aplikasi
+    let currentLevel = 'soft';
+    let isFromFridge = false;
+    let totalSeconds = 360;
+    let remainingSeconds = 360;
+    let timerInterval = null;
+    let isRunning = false;
+    let alarmInterval = null;
+    let audioCtx = null;
+
+    // Elemen DOM
+    const introScreen = document.getElementById('introScreen');
+    const mainScreen = document.getElementById('mainScreen');
+    const startAppBtn = document.getElementById('startAppBtn');
+    const testSoundBtn = document.getElementById('testSoundBtn');
+    
+    const timerDisplay = document.getElementById('timerDisplay');
+    const progressBar = document.getElementById('progressBar');
+    const statusBadge = document.getElementById('statusBadge');
+    const sweetNote = document.getElementById('sweetNote');
+    const potVisual = document.getElementById('potVisual');
+    const potCard = document.getElementById('potCard');
+    
+    const fridgeToggle = document.getElementById('fridgeToggle');
+    const donenessOptions = document.querySelectorAll('.doneness-option');
+    const toggleTimerBtn = document.getElementById('toggleTimerBtn');
+    const toggleIcon = document.getElementById('toggleIcon');
+    const toggleText = document.getElementById('toggleText');
+    const resetTimerBtn = document.getElementById('resetTimerBtn');
+    
+    const alarmModal = document.getElementById('alarmModal');
+    const alarmResultText = document.getElementById('alarmResultText');
+    const stopAlarmBtn = document.getElementById('stopAlarmBtn');
+    const confettiContainer = document.getElementById('confettiContainer');
+
+    /**
+     * Inisialisasi Web Audio API (Melodi Alarm Imut Tanpa File Eksternal)
+     */
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Memainkan nada melodi ceria ("Twinkle / Kawaii Chime")
+    function playCuteMelody() {
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        // Nada ceria: C5 - E5 - G5 - C6 - G5 - C6
+        const notes = [
+          { freq: 523.25, time: 0.0, dur: 0.16 },
+          { freq: 659.25, time: 0.16, dur: 0.16 },
+          { freq: 783.99, time: 0.32, dur: 0.16 },
+          { freq: 1046.50, time: 0.48, dur: 0.28 },
+          { freq: 783.99, time: 0.80, dur: 0.16 },
+          { freq: 1046.50, time: 0.98, dur: 0.40 }
+        ];
+
+        notes.forEach(note => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          
+          osc.type = 'triangle'; // Suara lembut seperti marimba/bell kartun
+          osc.frequency.setValueAtTime(note.freq, now + note.time);
+          
+          gain.gain.setValueAtTime(0.001, now + note.time);
+          gain.gain.exponentialRampToValueAtTime(0.35, now + note.time + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + note.time + note.dur);
+          
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          
+          osc.start(now + note.time);
+          osc.stop(now + note.time + note.dur + 0.02);
+        });
+      } catch (e) {
+        console.warn("Audio tidak didukung:", e);
+      }
+    }
+
+    // Meminta izin Notifikasi Browser (agar muncul popup di HP)
+    function requestNotificationPermission() {
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission();
+      }
+    }
+
+    // Format detik menjadi MM:SS
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // Update label menit pada kartu pilihan (menyesuaikan opsi kulkas)
+    function updateOptionLabels() {
+      const extra = isFromFridge ? 60 : 0;
+      document.querySelectorAll('.time-label').forEach(el => {
+        const base = parseInt(el.getAttribute('data-base'), 10);
+        const totalMins = (base + extra) / 60;
+        el.textContent = `${totalMins} Menit`;
+      });
+    }
+
+    // Hitung ulang durasi sesuai pilihan tingkat kematangan & opsi kulkas
+    function recalculateDuration() {
+      const preset = EGG_PRESETS[currentLevel];
+      const extra = isFromFridge ? 60 : 0;
+      totalSeconds = preset.baseSeconds + extra;
+      remainingSeconds = totalSeconds;
+      
+      timerDisplay.textContent = formatTime(remainingSeconds);
+      progressBar.style.width = '100%';
+      progressBar.style.backgroundColor = preset.color;
+      sweetNote.textContent = `"${preset.desc}"`;
+    }
+
+    // Mulai / Jeda Timer
+    function toggleTimer() {
+      initAudio();
+      requestNotificationPermission();
+
+      if (isRunning) {
+        // Jeda Timer
+        clearInterval(timerInterval);
+        isRunning = false;
+        potVisual.classList.remove('boiling-active');
+        potCard.classList.replace('bg-[#FFF3D1]', 'bg-[#E8F8FC]');
+        statusBadge.textContent = "Dijeda Sebentar ⏸️";
+        toggleIcon.textContent = "▶️";
+        toggleText.textContent = "Lanjut Rebus";
+        toggleTimerBtn.classList.replace('bg-[#FFB5A7]', 'bg-[#FFC93C]');
+      } else {
+        // Jalankan Timer
+        if (remainingSeconds <= 0) {
+          recalculateDuration();
+        }
+        isRunning = true;
+        potVisual.classList.add('boiling-active');
+        potCard.classList.replace('bg-[#E8F8FC]', 'bg-[#FFF3D1]');
+        statusBadge.textContent = `Merebus: ${EGG_PRESETS[currentLevel].name} 🔥`;
+        toggleIcon.textContent = "⏸️";
+        toggleText.textContent = "Jeda Dulu";
+        toggleTimerBtn.classList.replace('bg-[#FFC93C]', 'bg-[#FFB5A7]');
+        
+        // Tampilkan pesan penyemangat pertama
+        sweetNote.textContent = `"${SWEET_NOTES_RUNNING[0]}"`;
+
+        timerInterval = setInterval(() => {
+          remainingSeconds--;
+          timerDisplay.textContent = formatTime(remainingSeconds);
+
+          // Update progress bar
+          const pct = Math.max(0, (remainingSeconds / totalSeconds) * 100);
+          progressBar.style.width = `${pct}%`;
+
+          // Ganti pesan manis setiap 20 detik
+          if (remainingSeconds > 0 && remainingSeconds % 20 === 0) {
+            const randomNote = SWEET_NOTES_RUNNING[Math.floor(Math.random() * SWEET_NOTES_RUNNING.length)];
+            sweetNote.textContent = `"${randomNote}"`;
+          }
+
+          // Selesai!
+          if (remainingSeconds <= 0) {
+            finishBoiling();
+          }
+        }, 1000);
+      }
+    }
+
+    // Reset Timer ke awal
+    function resetTimer() {
+      clearInterval(timerInterval);
+      isRunning = false;
+      potVisual.classList.remove('boiling-active');
+      potCard.classList.replace('bg-[#FFF3D1]', 'bg-[#E8F8FC]');
+      statusBadge.textContent = "Siap Direbus ✨";
+      toggleIcon.textContent = "🔥";
+      toggleText.textContent = "Mulai Rebus!";
+      toggleTimerBtn.classList.replace('bg-[#FFB5A7]', 'bg-[#FFC93C]');
+      recalculateDuration();
+    }
+
+    // Saat Waktu Habis (00:00)
+    function finishBoiling() {
+      clearInterval(timerInterval);
+      isRunning = false;
+      potVisual.classList.remove('boiling-active');
+      statusBadge.textContent = "Yeay! Udah Mateng! 🎉";
+      toggleIcon.textContent = "🔥";
+      toggleText.textContent = "Mulai Rebus!";
+      toggleTimerBtn.classList.replace('bg-[#FFB5A7]', 'bg-[#FFC93C]');
+
+      const preset = EGG_PRESETS[currentLevel];
+      alarmResultText.innerHTML = `Telor <strong>${preset.name}</strong> buat Ardel udah siap! Angkat sekarang terus rendam air dingin/es ya sayang biar gampang dikupas 💕`;
+
+      // Tampilkan Modal Alarm & Confetti Hati
+      alarmModal.classList.remove('hidden');
+      spawnHeartsConfetti();
+
+      // Bunyikan Alarm Berulang + Getar HP
+      playCuteMelody();
+      if ("vibrate" in navigator) {
+        navigator.vibrate([400, 200, 400, 200, 600]);
+      }
+
+      alarmInterval = setInterval(() => {
+        playCuteMelody();
+        if ("vibrate" in navigator) {
+          navigator.vibrate([400, 200, 400]);
+        }
+      }, 2200);
+
+      // Kirim Notifikasi Sistem jika diizinkan
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("Yeay! Telor Ardel Udah Mateng! 🥚💕", {
+          body: `Telor ${preset.name} sudah siap diangkat sayangku!`,
+        });
+      }
+    }
+
+    // Matikan Alarm
+    function stopAlarm() {
+      clearInterval(alarmInterval);
+      if ("vibrate" in navigator) {
+        navigator.vibrate(0);
+      }
+      alarmModal.classList.add('hidden');
+      confettiContainer.innerHTML = '';
+      resetTimer();
+    }
+
+    // Efek Confetti Hati & Bintang saat selesai
+    function spawnHeartsConfetti() {
+      confettiContainer.innerHTML = '';
+      const emojis = ['💕', '💖', '🥚', '✨', '🥰', '💛'];
+      for (let i = 0; i < 28; i++) {
+        const span = document.createElement('span');
+        span.className = 'confetti-piece text-2xl';
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        span.style.left = `${Math.random() * 100}%`;
+        span.style.animationDelay = `${Math.random() * 1.2}s`;
+        span.style.animationDuration = `${2 + Math.random() * 1.5}s`;
+        confettiContainer.appendChild(span);
+      }
+    }
+
+    // ==========================================
+    // EVENT LISTENERS
+    // ==========================================
+
+    // Tombol Masuk dari Layar Intro ke Layar Utama
+    startAppBtn.addEventListener('click', () => {
+      initAudio();
+      playCuteMelody();
+      requestNotificationPermission();
+      
+      introScreen.style.opacity = '0';
+      setTimeout(() => {
+        introScreen.classList.add('hidden');
+        mainScreen.classList.remove('hidden');
+      }, 400);
+    });
+
+    // Tombol Tes Suara Alarm
+    testSoundBtn.addEventListener('click', () => {
+      playCuteMelody();
+      if ("vibrate" in navigator) {
+        navigator.vibrate(150);
+      }
+      const prevText = sweetNote.textContent;
+      sweetNote.textContent = "🔔 Ting tong! Nanti alarmnya bunyi kayak gini ya sayang~";
+      setTimeout(() => {
+        if (!isRunning) sweetNote.textContent = prevText;
+      }, 2500);
+    });
+
+    // Pemilihan Tingkat Kematangan
+    donenessOptions.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (isRunning) {
+          // Jika sedang merebus, hentikan dulu agar aman
+          resetTimer();
+        }
+        donenessOptions.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        currentLevel = btn.getAttribute('data-level');
+        recalculateDuration();
+      });
+    });
+
+    // Toggle Telor dari Kulkas
+    fridgeToggle.addEventListener('change', (e) => {
+      isFromFridge = e.target.checked;
+      updateOptionLabels();
+      if (!isRunning) {
+        recalculateDuration();
+      }
+    });
+
+    // Tombol Start / Pause & Reset
+    toggleTimerBtn.addEventListener('click', toggleTimer);
+    resetTimerBtn.addEventListener('click', resetTimer);
+    stopAlarmBtn.addEventListener('click', stopAlarm);
+
+    // Inisialisasi awal
+    updateOptionLabels();
+    recalculateDuration();
+  </script>
+</body>
+</html>
